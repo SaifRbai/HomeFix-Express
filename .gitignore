@@ -1,0 +1,11 @@
+# Logs
+logs/*.log
+
+# Fichiers système
+Thumbs.db
+.DS_Store
+
+# Editeurs / outils
+.vscode/
+.idea/
+.claude/

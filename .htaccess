@@ -1,0 +1,42 @@
+# HomeFix-Express — Configuration Apache
+
+Options -Indexes
+
+# Pages d'erreur personnalisées
+# Si le dossier est renommé, changer HomeFix-Express par le nouveau nom
+ErrorDocument 404 /HomeFix-Express/errors/404.php
+ErrorDocument 403 /HomeFix-Express/errors/403.php
+
+# Bloquer l'accès direct aux dossiers sensibles
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Bloquer accès direct à config/
+    RewriteRule ^config/ - [F,L]
+
+    # Bloquer accès direct à includes/
+    RewriteRule ^includes/ - [F,L]
+
+    # Bloquer accès direct à logs/
+    RewriteRule ^logs/ - [F,L]
+
+    # Bloquer accès direct aux profils (images privées)
+    RewriteRule ^uploads/profils/ - [F,L]
+</IfModule>
+
+# Alternatively, use <Directory> directives for better compatibility
+<FilesMatch "\.(log|sql|env|bak|swp)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Headers de sécurité
+<IfModule mod_headers.c>
+    Header always set X-Frame-Options "DENY"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "same-origin"
+</IfModule>
+
+# Désactiver la signature du serveur
+ServerSignature Off
